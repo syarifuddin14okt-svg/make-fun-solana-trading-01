@@ -214,3 +214,4 @@ await runBars({
     return orders.slice(0, state.hello.caps.max_orders_per_bar);
   },
 });
+// Revision note: dip-buy primary, trend fallback and min-trades sleeve only engage when flat.
