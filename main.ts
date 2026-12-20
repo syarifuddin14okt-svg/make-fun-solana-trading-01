@@ -215,3 +215,4 @@ await runBars({
   },
 });
 // Revision note: dip-buy primary, trend fallback and min-trades sleeve only engage when flat.
+// Second revision: cooldown after sells prevents immediate re-entry churn.
