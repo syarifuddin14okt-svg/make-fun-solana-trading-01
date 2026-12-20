@@ -25,7 +25,9 @@
 //      A future sell only counts if its exit bar falls inside a 72-bar window.
 //
 // All signal comparisons are exact bigint cross-multiplications on the raw
-// closes, so the two grading executions produce byte-identical action logs.
+// closes (never floats), so the two grading executions produce byte-identical
+// action logs. Pending orders are reconciled against each batch's fills before
+// any new decision, so a refused order never leaves phantom state behind.
 // No clock, environment, or randomness is read. Slippage is capped at 200 bps
 // past the decision close: a fill refused for a gap is retried on the next bar
 // while its signal still holds (pending orders are tracked through fills).
